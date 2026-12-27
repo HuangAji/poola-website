@@ -1,0 +1,176 @@
+{
+  "flagship": {
+    "slug": "antique-puzzle",
+    "status": "live",
+    "releaseDate": "2026-12-26",
+    "platform": "iOS (iPhone)",
+    "priceRegular": "$2.99",
+    "pricePromo": "$1.99",
+    "promoEndDate": "2027-02-28",
+    "icon": "/assets/antique-icon.webp",
+    "heroImage": "/assets/antique-hero.webp",
+    "ogImage": "/assets/og-cover.jpg",
+    "previewVideos": {
+      "en": "/assets/videos/antique-preview-en.mp4",
+      "zh": "/assets/videos/antique-preview-zh.mp4",
+      "ja": "/assets/videos/antique-preview-ja.mp4",
+      "ko": "/assets/videos/antique-preview-ko.mp4"
+    },
+    "screenshots": [
+      "/assets/antique-ss-1.webp",
+      "/assets/antique-ss-2.webp",
+      "/assets/antique-ss-3.webp",
+      "/assets/antique-ss-4.webp",
+      "/assets/antique-ss-5.webp"
+    ],
+    "links": {
+      "appStoreUS": "https://apps.apple.com/us/app/antique-puzzle-3d-jigsaw/id6848032945",
+      "appStoreJP": "https://apps.apple.com/jp/app/antique-puzzle-3d-jigsaw/id6848032945",
+      "appStoreKR": "https://apps.apple.com/kr/app/antique-puzzle-3d-jigsaw/id6848032945",
+      "taptap": "https://www.taptap.io/tw/app/34358038",
+      "itch": "https://poolagames.itch.io/antique-puzzle",
+      "pressKit": "https://huangaji.github.io/antique-puzzle-legal/press/",
+      "privacy": "https://huangaji.github.io/antique-puzzle-legal/privacy.html",
+      "support": "https://huangaji.github.io/antique-puzzle-legal/support.html"
+    },
+    "i18n": {
+      "en": {
+        "name": "Antique Puzzle",
+        "subtitle": "Cozy 3D Museum Artifact Restoration Jigsaw",
+        "seoTitle": "Antique Puzzle — 3D Museum Restoration Jigsaw for iPhone (No Ads, Offline) | Poola Games",
+        "seoDesc": "Rotate and restore 82 historical 3D museum-inspired artifacts shard by shard on iPhone. Chapter 1 (6 relics) free, single one-time unlock, zero ads, 100% offline.",
+        "tagline": "Staring at faint restoration seams in a museum sparked one question: how do conservators rebuild a relic from mixed shards alone?",
+        "badges": ["82 3D Relics", "Zero Ads", "100% Offline", "Ch.1 Free"],
+        "priceNote": "Try Chapter 1 (6 relics) free · One-time unlock $1.99 launch offer (reg. $2.99) · No subscriptions",
+        "features": [
+          { "color": "#EFE9DF", "tag": "CRAFT", "title": "Thin-Shell 3D Fractures", "body": "Instead of generic flat grid cuts, every shard keeps realistic outer glaze, inner cavity walls, and contoured break seams inspired by real ceramic fracture geometry." },
+          { "color": "#FFE4E6", "tag": "CHALLENGE", "title": "Guide-Free Expert Mode", "body": "Turn off silhouettes and hints completely—expand piece by piece strictly along adjacent broken seams, just like a real conservator." },
+          { "color": "#EBF9C3", "tag": "COLLECTION", "title": "8 Galleries · 82 Relics", "body": "From Neolithic pottery and Sanxingdui golden masks to Tang Sancai figurines, Ming phoenix crowns, and blue-and-white porcelain—each with a curator's placard." },
+          { "color": "#DDEEFF", "tag": "CALM", "title": "Zero Ads, Works Offline", "body": "No timers, no energy bars, and no internet required—made for flights, quiet commutes, and winding down." }
+        ],
+        "testimonials": [
+          { "quote": "Really intriguing—I've played plenty of 2D jigsaws before, so a true 3D puzzle like this is a rare find. The snap feel is super satisfying.", "author": "Player review on TapTap" },
+          { "quote": "I really love small gems like this—full of cultural charm and clearly crafted with care. Highly recommended!", "author": "Player review on TapTap" },
+          { "quote": "A 3D puzzle that genuinely puts your spatial imagination to work. Quietly playing it on a solo afternoon, time just slips right by.", "author": "Player review on TapTap" }
+        ],
+        "faqs": [
+          { "q": "Is Antique Puzzle really ad-free and offline?", "a": "Yes. There are no third-party ads, and all 82 3D artifacts are bundled locally so you can play completely offline—even in airplane mode." },
+          { "q": "How does pricing work?", "a": "You can download and play all 6 artifacts in Chapter 1 completely free. A single one-time in-app purchase ($1.99 launch offer, regular $2.99) permanently unlocks all 8 galleries (82 artifacts) and future regular updates." },
+          { "q": "Which languages and devices are supported?", "a": "Antique Puzzle is built for iPhone (iOS) and includes full UI and museum placard localization in English, Simplified Chinese, Traditional Chinese, Japanese, and Korean." }
+        ]
+      },
+      "zh": {
+        "name": "古藏拼图",
+        "subtitle": "3D 立体文物修复拼图 · 零广告离线单机",
+        "seoTitle": "古藏拼图 (Antique Puzzle) — 无广告离线 3D 文物修复拼图 iOS | Poola Games",
+        "seoDesc": "在掌心 360° 旋转修复 82 件馆藏灵感 3D 文物，采用拟真薄壳碎裂算法与无提示专家模式。iPhone 首章 6 件免费试玩，一次买断、零广告、完全离线。",
+        "tagline": "逛博物馆时总盯着器物上的细微修复接缝发呆——如果不知道它原本长什么样，如何从一堆残片重新拼起？",
+        "badges": ["82件3D文物", "全程零广告", "100%离线", "首章免费"],
+        "priceNote": "第 1 章 6 件免费试玩 · 首发一次买断 ¥15 / $1.99（原价 ¥22 / $2.99）· 无订阅",
+        "features": [
+          { "color": "#EFE9DF", "tag": "手感", "title": "拟真薄壳 3D 断口", "body": "拒绝生硬的平面网格硬切，参考真实瓷器碎裂研究，保留每块残片的外釉、内壁厚度与立体咬合弧面。" },
+          { "color": "#FFE4E6", "tag": "挑战", "title": "无轮廓「专家模式」", "body": "彻底关闭位置虚影与提示，只能沿着已拼合部分的相邻断口接缝向外延展，还原真实文物修复推理。" },
+          { "color": "#EBF9C3", "tag": "藏品", "title": "8 大展厅 · 82 件馆藏", "body": "跨越五千年：从仰韶彩陶、三星堆金面罩、盛唐三彩仕女到明代凤冠与青花瓷，每件附精炼文物展签。" },
+          { "color": "#DDEEFF", "tag": "纯粹", "title": "无广告、纯离线", "body": "没有倒计时和体力限制，也不需要联网，坐飞机或睡前随时打开安静拼一会儿。" }
+        ],
+        "testimonials": [
+          { "quote": "之前玩的都是平面拼图，3D 拼图很少见，需要反复旋转角度找位置，吸附手感做得挺好。", "author": "TapTap 真实玩家评价" },
+          { "quote": "很喜欢这种小精品，有人文气质，有认真打磨的作品，推荐！", "author": "TapTap 真实玩家评价" },
+          { "quote": "需要一点空间想象力，一个人下午静静玩，时间不知不觉就过去了。", "author": "TapTap 真实玩家评价" }
+        ],
+        "faqs": [
+          { "q": "真的完全没有广告、可以断网离线玩吗？", "a": "是的。全程无广告、不联网，82 件 3D 文物和音频都打包在本地，飞行模式也能流畅游玩。" },
+          { "q": "付费模式是什么？有订阅吗？", "a": "完全没有订阅。第 1 章全部 6 件代表文物免费试玩；一次买断即可永久解锁全部 8 卷 82 件藏品及后续常规更新。" },
+          { "q": "支持哪些语言？", "a": "首发完整支持简体中文、繁体中文、英语、日语、韩语五语种界面与文物展签。" }
+        ]
+      },
+      "ja": {
+        "name": "古蔵パズル",
+        "subtitle": "3D立体パズルと骨董修復・広告なしオフライン",
+        "seoTitle": "古蔵パズル (Antique Puzzle) — 広告なし・完全オフライン3D骨董修復パズル iPhone | Poola Games",
+        "seoDesc": "82点の歴史的美術品に着想を得た3D立体パズルを360°回転しながら修復。第1章6作品は無料体験、一度の買い切りで広告なし・完全オフライン対応。",
+        "tagline": "博物館で目にした修復跡から生まれた問い——「バラバラの破片だけから、どうやって元の姿を復元するのだろう？」",
+        "badges": ["全82点3D収蔵", "広告なし", "完全オフライン", "第1章無料"],
+        "priceNote": "第1章（6作品）無料体験 · 一度の買い切り（リリース記念セール実施中：〜2027/2/28）",
+        "features": [
+          { "color": "#EFE9DF", "tag": "手触り", "title": "自然な薄殻3D断面", "body": "単純な格子分割ではなく、磁器や陶器が割れる断面や器壁の厚みを意識したアルゴリズムで立体的な組み上げを実現。" },
+          { "color": "#FFE4E6", "tag": "挑戦", "title": "エキスパートモード", "body": "輪郭ガイドもヒントも一切なし。隣り合う破片の断面だけを手がかりに復元する本格的な空間パズル。" },
+          { "color": "#EBF9C3", "tag": "収蔵品", "title": "全8展示室・82作品", "body": "青花磁器、古代青銅器、唐三彩、三星堆の黄金仮面、明代の鳳冠まで幅広く収録。復元後は日本語の解説カードも読めます。" },
+          { "color": "#DDEEFF", "tag": "安心", "title": "広告なし・完全オフライン", "body": "時間制限なし、データ収集なし、通信不要。移動中や就寝前に静かに楽しめます。" }
+        ],
+        "testimonials": [
+          { "quote": "平面パズルとは違う本格的な3D空間パズル。角度を変えながら探す楽しさと、吸い付くような手触りが心地よい。", "author": "TapTap プレイヤーレビューより翻訳" },
+          { "quote": "文化的な魅力と丁寧な作り込みを感じる素敵なインディー作品。おすすめです！", "author": "TapTap プレイヤーレビューより翻訳" }
+        ],
+        "faqs": [
+          { "q": "本当に広告なし・オフラインで遊べますか？", "a": "はい。広告は一切なく、すべての3Dデータをアプリ内に同梱しているため機内モードでも遊べます。" },
+          { "q": "課金体系を教えてください。", "a": "第1章の6作品は無料で体験でき、一度の買い切り（サブスクリプションなし）で全8章82作品が永久に解放されます。" }
+        ]
+      },
+      "ko": {
+        "name": "고장 퍼즐",
+        "subtitle": "3D 입체 박물관 유물 복원 퍼즐 · 무광고 오프라인",
+        "seoTitle": "고장 퍼즐 (Antique Puzzle) — 무광고 오프라인 3D 유물 복원 퍼즐 iPhone | Poola Games",
+        "seoDesc": "역사적 미술품에서 영감을 받은 82점의 3D 유물을 360° 돌려가며 복원하세요. 1장 6점 무료 체험, 1회 구매 영구 소장, 무광고 완전 오프라인.",
+        "tagline": "박물관 유물의 미세한 접합선을 바라보다 떠올랐습니다. 조각만으로 어떻게 원래 모습을 복원할까?",
+        "badges": ["82점 3D 유물", "광고 없음", "완전 오프라인", "1장 무료"],
+        "priceNote": "1장(6점) 무료 체험 · 1회 구매 전체 잠금 해제 (출시 기념 특가: ~2027/2/28)",
+        "features": [
+          { "color": "#EFE9DF", "tag": "손맛", "title": "사실적인 3D 박막 단면", "body": "단순 격자 분할이 아닌, 도자기와 청동이 자연스럽게 깨지는 두께와 단면을 살린 입체 파편으로 맞물리는 쾌감을 담았습니다." },
+          { "color": "#FFE4E6", "tag": "도전", "title": "힌트 없는 전문가 모드", "body": "윤곽선과 힌트를 모두 끄고, 인접한 파편의 접합면만 살펴가며 복원하는 하드코어 공간 퍼즐을 즐길 수 있습니다." },
+          { "color": "#EBF9C3", "tag": "컬렉션", "title": "8개 전시실 · 82점 유물", "body": "청화백자, 고대 청동기, 채색 도기, 옥기, 법랑까지 82점의 3D 모델과 한국어 유물 해설 카드를 제공합니다." },
+          { "color": "#DDEEFF", "tag": "힐링", "title": "무광고 · 완전 오프라인", "body": "시간 제한이나 인터넷 연결 없이, 비행기나 조용한 오후에 편하게 즐길 수 있습니다." }
+        ],
+        "testimonials": [
+          { "quote": "평면 퍼즐만 해보다 진짜 3D 입체 퍼즐은 처음인데, 돌려가며 맞추는 손맛이 정말 좋습니다.", "author": "TapTap 유저 리뷰 번역" },
+          { "quote": "정성스럽게 다듬어진 인디 보석 같은 작품입니다. 강력 추천!", "author": "TapTap 유저 리뷰 번역" }
+        ],
+        "faqs": [
+          { "q": "정말 광고 없이 오프라인으로 플레이할 수 있나요?", "a": "네, 광고가 전혀 없으며 모든 3D 리소스가 앱에 포함되어 비행기 모드에서도 쾌적하게 즐길 수 있습니다." },
+          { "q": "결제 방식은 어떻게 되나요?", "a": "1장 6점은 무료로 체험할 수 있으며, 구독 없이 단 한 번의 구매로 전체 8개 장 82점을 영구 잠금 해제할 수 있습니다." }
+        ]
+      }
+    }
+  },
+  "upcoming": [
+    {
+      "slug": "paper-traffic",
+      "emoji": "🚗",
+      "color": "#FFF3C4",
+      "tag": "NEXT UP",
+      "title": { "en": "Paper Traffic", "zh": "胡闹指挥", "ja": "ハチャメチャ交通整理", "ko": "우당탕탕 교통 정리" },
+      "blurb": {
+        "en": "Draw one-stroke paths, launch every car at once—try not to crash!",
+        "zh": "一笔画路线、全车同时发车——直觉走法 99% 会撞车的反差脑洞解谜。",
+        "ja": "一筆書きでルートを引き、全車同時発進！衝突を回避する爽快パズル。",
+        "ko": "한붓그리기로 길을 긋고 동시에 출발! 충돌을 피하는 재치 있는 교통 퍼즐."
+      }
+    },
+    {
+      "slug": "hidden-object",
+      "emoji": "🦆",
+      "color": "#FFE4F0",
+      "tag": "IN DEV",
+      "title": { "en": "Crazy Seek & Find", "zh": "疯狂找东西", "ja": "クレイジー探しもの", "ko": "정신없는 숨은그림찾기" },
+      "blurb": {
+        "en": "Hand-drawn bustling worlds packed with sneaky ducks & clickable surprises.",
+        "zh": "高精细手绘大场景，在热闹世界里找隐藏小黄鸭和各种会动的小彩蛋。",
+        "ja": "手描きの賑やかなイラストに隠れたアヒルや仕掛けを探す癒しゲーム。",
+        "ko": "정교한 손그림 속 숨은 오리와 인터랙티브 이스터에그를 찾는 힐링 게임."
+      }
+    },
+    {
+      "slug": "sheepdog-simulator",
+      "emoji": "🐕",
+      "color": "#E2F4FF",
+      "tag": "PROTOTYPE",
+      "title": { "en": "Sheepdog Simulator", "zh": "牧羊犬模拟器", "ja": "牧羊犬シミュレーター", "ko": "양치기 개 시뮬레이터" },
+      "blurb": {
+        "en": "Herd fluffy sheep across a cozy coastal farm—and rack up double points knocking things over.",
+        "zh": "3D 治愈海岸牧场，一边赶羊一边把花车奶桶全撞翻的闯祸双倍得分小游戏。",
+        "ja": "海辺の牧場で羊を追いながら、うっかりハプニングで高得点を狙う3Dアクション。",
+        "ko": "평화로운 해안 목장에서 양을 몰며 엉뚱한 소동을 일으켜 보너스 점수를 얻는 3D 게임."
+      }
+    }
+  ]
+}
