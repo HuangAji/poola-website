@@ -466,16 +466,132 @@ footer {
 }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-/* Responsive */
+/* Responsive — Tablet & Mobile */
 @media (max-width: 860px) {
   .span-7, .span-5, .span-6 { grid-column: span 12; }
-  .game-hero-grid { grid-template-columns: 1fr; }
-  .carousel-slide { flex: 0 0 72vw; max-width: 280px; }
+  .game-hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .carousel-slide { flex: 0 0 68vw; max-width: 248px; border-radius: 22px; }
   .quote-grid { grid-template-columns: 1fr; }
   .sticker { display: none; }
-  .st-circle { display: flex; width: 78px; height: 78px; right: 6px; bottom: 84px; font-size: 11px; }
-  .featured-row { flex-direction: column; align-items: flex-start; }
+  .st-circle {
+    display: flex;
+    width: 68px; height: 68px; padding: 6px;
+    top: -12px; right: 6px; bottom: auto;
+    font-size: 11px; line-height: 1.2;
+    border-width: 4px;
+    transform: rotate(10deg);
+  }
   .hero-card-bar { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 720px) {
+  body { -webkit-tap-highlight-color: transparent; }
+  .wrap { padding: 0 16px; }
+
+  /* Compact single-row sticky mobile navbar (~56px instead of 150px!) */
+  .nav-inner {
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .brand {
+    font-size: 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-right {
+    gap: 6px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .nav-right .nav-link,
+  .nav-right > .btn-pill {
+    display: none;
+  }
+  .lang-pills {
+    padding: 2px;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+  .lang-pill {
+    font-size: 11px;
+    padding: 5px 7px;
+    white-space: nowrap;
+  }
+
+  /* Hero mobile rhythm */
+  .hero { padding: 28px 0 32px; }
+  .eyebrow { font-size: 11px; padding: 5px 12px; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(34px, 9.5vw, 46px); line-height: 1.04; margin-bottom: 12px; }
+  html[lang="zh-Hans"] .hero h1 { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.16; }
+  html[lang="ja"] .hero h1,
+  html[lang="ko"] .hero h1 { font-size: clamp(28px, 8vw, 38px); line-height: 1.18; }
+  .hero-sub { font-size: 15px; line-height: 1.55; margin-bottom: 22px; }
+  .hero-actions { gap: 8px; margin-bottom: 28px; }
+  .btn-pill { padding: 11px 16px; font-size: 14px; min-height: 44px; }
+  .btn-pill.sm { padding: 8px 13px; font-size: 13px; min-height: 38px; }
+
+  /* Hero card + stage */
+  .stage { padding: 14px 0 0; }
+  .hero-card { border-radius: 24px; }
+  .hero-card-bar { padding: 14px 16px; gap: 12px; }
+  .game-icon-sm { width: 48px; height: 48px; border-radius: 12px; }
+  .hero-card-title { font-size: 17px; }
+  .hero-card-desc { font-size: 12.5px; }
+
+  /* Bento sections */
+  .section { padding: 32px 0; }
+  .section-head { margin-bottom: 20px; }
+  .section-head h2 { font-size: 26px; }
+  .bento { gap: 14px; }
+  .tile { padding: 22px 18px; border-radius: 22px; }
+  .tile:hover { transform: none; }
+  .tile h3 { font-size: 23px; margin-bottom: 8px; }
+  .tile p { font-size: 14px; margin-bottom: 14px; }
+  .featured-row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .featured-icon-lg { width: 76px; height: 76px; border-radius: 18px; border-width: 4px; }
+  .up-item { padding: 10px 12px; gap: 12px; border-radius: 14px; }
+  .up-emoji { width: 40px; height: 40px; font-size: 20px; }
+  .social-pill { padding: 8px 12px; font-size: 12.5px; }
+  .play-badge { width: 54px; height: 54px; font-size: 19px; }
+
+  /* Game detail page */
+  .game-hero { padding: 20px 0 24px; }
+  .game-title-lg { font-size: clamp(32px, 9vw, 44px); }
+  .badge-row { gap: 6px; margin-bottom: 12px; }
+  .mini-badge { font-size: 11.5px; padding: 5px 10px; }
+  .carousel-track { gap: 12px; padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; }
+  .carousel-slide:hover { transform: none; }
+  .quote-card { padding: 18px; border-radius: 18px; }
+  .faq-item { padding: 15px 16px; border-radius: 16px; }
+  .faq-item summary { font-size: 15px; }
+
+  /* Lightbox modal on mobile */
+  .media-modal { padding: 16px; }
+  .media-modal-box { max-width: 94vw; max-height: 82dvh; }
+  .media-modal video {
+    width: auto; height: auto;
+    max-width: 92vw; max-height: 76dvh;
+    border-radius: 16px;
+  }
+  .media-modal img.lightbox-img {
+    max-width: 92vw; max-height: 78dvh;
+    border-radius: 16px;
+  }
+  .media-modal-close {
+    top: 10px; right: 10px;
+    width: 36px; height: 36px; font-size: 18px;
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  /* Footer */
+  footer { margin-top: 24px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+@media (max-width: 374px) {
+  .brand { font-size: 16px; }
+  .lang-pill { font-size: 10.5px; padding: 4px 5.5px; }
 }
 `;
 
@@ -617,7 +733,7 @@ function renderShell({ lang, subPath, title, desc, ogImage, jsonLd, body }) {
 <html lang="${loc.htmlLang}">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}" />
   <link rel="canonical" href="${canonical}" />
