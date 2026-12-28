@@ -30,6 +30,15 @@ def app_store_link(lang: str) -> str:
         return links["appStoreKR"]
     return links["appStoreUS"]
 
+def primary_play_link(lang: str) -> str:
+    if lang == "zh":
+        return games["flagship"]["links"]["taptapCN"]
+    return app_store_link(lang)
+
+def taptap_link(lang: str) -> str:
+    links = games["flagship"]["links"]
+    return links["taptapCN"] if lang == "zh" else links["taptap"]
+
 def route_path(lang: str, sub: str = "/") -> str:
     prefix = site["locales"][lang]["prefix"]
     if sub == "/":
@@ -69,7 +78,7 @@ def render_shell(*, lang, sub_path, title, desc, og_image, json_ld, body):
     loc = site["locales"][lang]
     canonical = full_url(route_path(lang, sub_path))
     game_url = route_path(lang, f"/games/{games['flagship']['slug']}/")
-    store_url = app_store_link(lang)
+    store_url = primary_play_link(lang)
     g = games["flagship"]
     return f"""<!doctype html>
 <html lang="{loc['htmlLang']}">
@@ -144,6 +153,8 @@ def build_home(lang: str) -> str:
     g = games["flagship"]
     gi = g["i18n"][lang]
     store_url = app_store_link(lang)
+    primary_url = primary_play_link(lang)
+    taptap_url = taptap_link(lang)
     game_url = route_path(lang, f"/games/{g['slug']}/")
 
     json_ld = {
@@ -189,7 +200,8 @@ def build_home(lang: str) -> str:
       <h1>{esc(loc['heroTitle'])}</h1>
       <p class="hero-sub">{esc(loc['heroSub'])}</p>
       <div class="hero-actions">
-        <a class="btn-pill" href="{store_url}" target="_blank" rel="noopener">{esc(loc['heroPrimaryCta'])}</a>
+        <a class="btn-pill" href="{primary_url}" target="_blank" rel="noopener">{esc(loc['heroPrimaryCta'])}</a>
+        {f'<a class="btn-pill ghost" href="{store_url}" target="_blank" rel="noopener">{esc(loc.get("heroIosAltCta", "iOS 海外版 ↗"))}</a>' if lang == "zh" else ""}
         <a class="btn-pill ghost" href="{game_url}">{esc(loc['heroSecondaryCta'])}</a>
       </div>
       <div class="stage">
@@ -210,7 +222,7 @@ def build_home(lang: str) -> str:
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn-pill sm" href="{store_url}" target="_blank" rel="noopener">{esc(loc['bentoFeaturedBtn'])} ↗</a>
+              {f'<a class="btn-pill sm" href="{taptap_url}" target="_blank" rel="noopener">TapTap 国内版 ↗</a><a class="btn-pill ghost sm" href="{store_url}" target="_blank" rel="noopener">iOS 海外版 ↗</a>' if lang == "zh" else f'<a class="btn-pill sm" href="{store_url}" target="_blank" rel="noopener">{esc(loc["bentoFeaturedBtn"])} ↗</a>'}
               <a class="btn-pill ghost sm" href="{game_url}">{esc(loc['bentoFeaturedMore'])}</a>
             </div>
           </div>
@@ -234,7 +246,7 @@ def build_home(lang: str) -> str:
           <div class="featured-row">
             <img class="featured-icon-lg" src="{g['icon']}" width="110" height="110" alt="{esc(gi['name'])} App Icon" loading="lazy" />
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn-pill" href="{store_url}" target="_blank" rel="noopener">{esc(loc['bentoFeaturedBtn'])} ↗</a>
+              {f'<a class="btn-pill" href="{taptap_url}" target="_blank" rel="noopener">TapTap 国内版 ↗</a><a class="btn-pill ghost" href="{store_url}" target="_blank" rel="noopener">iOS 海外版 ↗</a>' if lang == "zh" else f'<a class="btn-pill" href="{store_url}" target="_blank" rel="noopener">{esc(loc["bentoFeaturedBtn"])} ↗</a>'}
               <a class="btn-pill ghost" href="{game_url}">{esc(loc['bentoFeaturedMore'])} →</a>
             </div>
           </div>
@@ -297,6 +309,7 @@ def build_game(lang: str) -> str:
     gi = g["i18n"][lang]
     sub_path = f"/games/{g['slug']}/"
     store_url = app_store_link(lang)
+    taptap_url = taptap_link(lang)
 
     json_ld = {
         "@context": "https://schema.org",
@@ -378,9 +391,8 @@ def build_game(lang: str) -> str:
           <h1 class="game-title-lg">{esc(gi['name'])}</h1>
           <p style="font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 22px;">{esc(gi['tagline'])}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="btn-pill" href="{store_url}" target="_blank" rel="noopener">App Store (iPhone) ↗</a>
+            {f'<a class="btn-pill" href="{taptap_url}" target="_blank" rel="noopener">TapTap 国内版 ↗</a><a class="btn-pill ghost" href="{store_url}" target="_blank" rel="noopener">App Store (iOS 海外版) ↗</a>' if lang == "zh" else f'<a class="btn-pill" href="{store_url}" target="_blank" rel="noopener">App Store (iPhone) ↗</a><a class="btn-pill ghost" href="{taptap_url}" target="_blank" rel="noopener">TapTap ↗</a>'}
             <button type="button" class="btn-pill ghost" data-open-video="{g['previewVideos'].get(lang, g['previewVideos']['en'])}">▶ {esc(loc['bentoVideoBtn'])}</button>
-            <a class="btn-pill ghost" href="{g['links']['taptap']}" target="_blank" rel="noopener">TapTap ↗</a>
             <a class="btn-pill ghost" href="{g['links']['itch']}" target="_blank" rel="noopener">itch.io ↗</a>
           </div>
           <div class="price-note">{esc(gi['priceNote'])}</div>

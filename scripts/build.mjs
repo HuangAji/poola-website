@@ -40,6 +40,15 @@ function appStoreLinkForLocale(lang) {
   return l.appStoreUS;
 }
 
+function primaryPlayLinkForLocale(lang) {
+  if (lang === "zh") return games.flagship.links.taptapCN;
+  return appStoreLinkForLocale(lang);
+}
+
+function taptapLinkForLocale(lang) {
+  return lang === "zh" ? games.flagship.links.taptapCN : games.flagship.links.taptap;
+}
+
 function routePath(lang, subPath = "/") {
   const prefix = site.locales[lang].prefix;
   if (subPath === "/") return prefix ? `${prefix}/` : "/";
@@ -602,7 +611,7 @@ function renderShell({ lang, subPath, title, desc, ogImage, jsonLd, body }) {
   const loc = site.locales[lang];
   const canonical = fullUrl(routePath(lang, subPath));
   const gameUrl = routePath(lang, `/games/${games.flagship.slug}/`);
-  const storeUrl = appStoreLinkForLocale(lang);
+  const storeUrl = primaryPlayLinkForLocale(lang);
 
   return `<!doctype html>
 <html lang="${loc.htmlLang}">
@@ -678,6 +687,8 @@ function buildHomePage(lang) {
   const g = games.flagship;
   const gi = g.i18n[lang];
   const storeUrl = appStoreLinkForLocale(lang);
+  const primaryUrl = primaryPlayLinkForLocale(lang);
+  const taptapUrl = taptapLinkForLocale(lang);
   const gameUrl = routePath(lang, `/games/${g.slug}/`);
 
   const jsonLd = {
@@ -721,7 +732,8 @@ function buildHomePage(lang) {
       <h1>${esc(loc.heroTitle)}</h1>
       <p class="hero-sub">${esc(loc.heroSub)}</p>
       <div class="hero-actions">
-        <a class="btn-pill" href="${storeUrl}" target="_blank" rel="noopener">${esc(loc.heroPrimaryCta)}</a>
+        <a class="btn-pill" href="${primaryUrl}" target="_blank" rel="noopener">${esc(loc.heroPrimaryCta)}</a>
+        ${lang === "zh" ? `<a class="btn-pill ghost" href="${storeUrl}" target="_blank" rel="noopener">${esc(loc.heroIosAltCta || "iOS 海外版 ↗")}</a>` : ""}
         <a class="btn-pill ghost" href="${gameUrl}">${esc(loc.heroSecondaryCta)}</a>
       </div>
       <div class="stage">
@@ -742,7 +754,9 @@ function buildHomePage(lang) {
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn-pill sm" href="${storeUrl}" target="_blank" rel="noopener">${esc(loc.bentoFeaturedBtn)} ↗</a>
+              ${lang === "zh"
+                ? `<a class="btn-pill sm" href="${taptapUrl}" target="_blank" rel="noopener">TapTap 国内版 ↗</a><a class="btn-pill ghost sm" href="${storeUrl}" target="_blank" rel="noopener">iOS 海外版 ↗</a>`
+                : `<a class="btn-pill sm" href="${storeUrl}" target="_blank" rel="noopener">${esc(loc.bentoFeaturedBtn)} ↗</a>`}
               <a class="btn-pill ghost sm" href="${gameUrl}">${esc(loc.bentoFeaturedMore)}</a>
             </div>
           </div>
@@ -766,7 +780,9 @@ function buildHomePage(lang) {
           <div class="featured-row">
             <img class="featured-icon-lg" src="${g.icon}" width="110" height="110" alt="${esc(gi.name)} App Icon" loading="lazy" />
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn-pill" href="${storeUrl}" target="_blank" rel="noopener">${esc(loc.bentoFeaturedBtn)} ↗</a>
+              ${lang === "zh"
+                ? `<a class="btn-pill" href="${taptapUrl}" target="_blank" rel="noopener">TapTap 国内版 ↗</a><a class="btn-pill ghost" href="${storeUrl}" target="_blank" rel="noopener">iOS 海外版 ↗</a>`
+                : `<a class="btn-pill" href="${storeUrl}" target="_blank" rel="noopener">${esc(loc.bentoFeaturedBtn)} ↗</a>`}
               <a class="btn-pill ghost" href="${gameUrl}">${esc(loc.bentoFeaturedMore)} →</a>
             </div>
           </div>
@@ -830,6 +846,7 @@ function buildGamePage(lang) {
   const gi = g.i18n[lang];
   const subPath = `/games/${g.slug}/`;
   const storeUrl = appStoreLinkForLocale(lang);
+  const taptapUrl = taptapLinkForLocale(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -909,9 +926,10 @@ function buildGamePage(lang) {
           <h1 class="game-title-lg">${esc(gi.name)}</h1>
           <p style="font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 22px;">${esc(gi.tagline)}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="btn-pill" href="${storeUrl}" target="_blank" rel="noopener">App Store (iPhone) ↗</a>
+            ${lang === "zh"
+              ? `<a class="btn-pill" href="${taptapUrl}" target="_blank" rel="noopener">TapTap 国内版 ↗</a><a class="btn-pill ghost" href="${storeUrl}" target="_blank" rel="noopener">App Store (iOS 海外版) ↗</a>`
+              : `<a class="btn-pill" href="${storeUrl}" target="_blank" rel="noopener">App Store (iPhone) ↗</a><a class="btn-pill ghost" href="${taptapUrl}" target="_blank" rel="noopener">TapTap ↗</a>`}
             <button type="button" class="btn-pill ghost" data-open-video="${g.previewVideos[lang] || g.previewVideos.en}">▶ ${esc(loc.bentoVideoBtn)}</button>
-            <a class="btn-pill ghost" href="${g.links.taptap}" target="_blank" rel="noopener">TapTap ↗</a>
             <a class="btn-pill ghost" href="${g.links.itch}" target="_blank" rel="noopener">itch.io ↗</a>
           </div>
           <div class="price-note">${esc(gi.priceNote)}</div>
